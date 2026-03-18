@@ -4,26 +4,34 @@
 
 ## 📋 GitHub Secrets 配置
 
-进入 repo → Settings → Secrets and variables → Actions，添加：
+进入 repo → Settings → Secrets and variables → Actions，添加以下 3 个 secret：
 
-| Secret 名称 | 值 |
-|-------------|-----|
-| `API_ID` | `30953249` |
-| `API_HASH` | `fa2b750ef7a314b87dff0af2d82989b7` |
-| `SESSION_STRING` | （见下方） |
+### API_ID & API_HASH
+
+1. 打开 [my.telegram.org](https://my.telegram.org)
+2. 用手机号登录
+3. 点击 **API development tools**
+4. 填写 App title（随便填）和 Short name，Platform 选 Desktop
+5. 创建后获取 `api_id` 和 `api_hash`
 
 ### SESSION_STRING
 
+本地运行一次生成：
+
+```bash
+pip install telethon python-socks[asyncio]
+python setup_session.py
 ```
-1BVtsOLcBu0LkX8XkZODO6_8EZ0HV8T33pwYNefrVgyujNzKNuFCIrzPWmKT7W-rgi-sEMLkESbdFZWsUDlNRpgZCpDIIA2Gx7E5c5at-TETa0XYE0_OUjQ-4x88cOnJovDcM-fvBfeDjWXFrz471RZA3uhfPJOsHAx-RRf21at36vTom9g5mB05U55xlMYW2i6-MoDUWEaoZz_RlweaVGT7UKrULUt5RToOgkGmAdy4rC4ZBOrpbnl2J5Z8Q_goh1EvIR-ezvC9O_bepDPkQPfsOEfH7Ql_THwCP8rMnwRjs_1IrrL77dcpyJAGBv6VDcNT7zmVlqRTd3PlUFg7KdoOiwvuyBJk=
-```
+
+按提示输入手机号 + 验证码 + 两步验证密码，复制输出的 session string。
+
+> ⚠️ 国内需要配置代理，修改 `setup_session.py` 中的 PROXY 变量
 
 ## 🚀 部署步骤
 
-1. 在 GitHub 创建新 repo（如 `speed-bot-renew`）
-2. 把本目录所有文件 push 上去
-3. 配置上面 3 个 Secrets
-4. 进入 Actions → Daily Speed Bot Renew → Run workflow 手动测试一次
+1. Fork 或 clone 本仓库
+2. 配置上面 3 个 Secrets
+3. 进入 Actions → Daily Speed Bot Renew → Run workflow 手动测试一次
 
 ## ⏰ 定时
 
