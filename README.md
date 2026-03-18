@@ -1,6 +1,6 @@
 # 🤖 Speed Bot 自动续期
 
-每天早上 1:00（北京时间）自动发送 `/renew` 给 @speed_bot。
+每天早上 1:00（北京时间）自动发送 `/renew` 给 @Speed01_Bot。
 
 ## 📋 GitHub Secrets 配置
 

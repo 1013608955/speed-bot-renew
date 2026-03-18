@@ -12,7 +12,7 @@ from telethon.sessions import StringSession
 API_ID = int(os.environ.get("API_ID", "0"))
 API_HASH = os.environ.get("API_HASH", "")
 SESSION_STRING = os.environ.get("SESSION_STRING", "")
-TARGET_BOT = "@speed_bot"
+TARGET_BOT = "@Speed01_Bot"
 MESSAGE = "/renew"
 
 
