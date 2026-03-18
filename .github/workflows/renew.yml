@@ -2,9 +2,9 @@ name: Daily Speed Bot Renew
 
 on:
   schedule:
-    # 每天 17:00 UTC = 北京时间 01:00
+    # 17:00 UTC = 01:00 Beijing time (UTC+8)
     - cron: "0 17 * * *"
-  workflow_dispatch: # 允许手动触发
+  workflow_dispatch:
 
 jobs:
   renew:
@@ -21,7 +21,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Send /renew
+      - name: Send renew
         env:
           API_ID: ${{ secrets.API_ID }}
           API_HASH: ${{ secrets.API_HASH }}
